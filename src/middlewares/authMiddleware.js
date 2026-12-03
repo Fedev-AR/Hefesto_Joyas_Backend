@@ -1,0 +1,1 @@
+// Verificar que el usuario este autenticado antes de acceder a rutas protegidas

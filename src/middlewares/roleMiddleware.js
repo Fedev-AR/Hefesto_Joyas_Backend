@@ -1,0 +1,1 @@
+// Verificar que el usuario tenga el rol necesario para realizar una operacion

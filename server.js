@@ -1,10 +1,10 @@
 // Iniciar el servidor HTTP
 
-import { PORT, NODE_ENV } from "./src/config/config"
-import { listen } from "./src/app"
+import config from "./src/config/config.js"
+import app from "./src/app.js"
 
-listen(PORT, () => {
-    console.log("Servidor iniciador correctamente")
-    console.log(`Entorno: ${NODE_ENV}`)
-    console.log(`Servidor disponible en http://localhost:${PORT}`)
+app.listen(config.server.PORT, () => {
+    console.log("Servidor iniciado correctamente")
+    console.log(`Entorno: ${config.server.NODE_ENV}`)
+    console.log(`Servidor disponible en http://localhost:${config.server.PORT}`)
 })

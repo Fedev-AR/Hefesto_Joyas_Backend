@@ -8,9 +8,9 @@ app.use(json())
 app.use(urlencoded({ extended: true }))
 
 app.get("/", (req, res) => {
-    res.json({
-        mensaje: "Hefesto Joyas Backend funcionando correctamente"
-    })
+    res.status(200).send(
+        "Bienvenido a la página de inicio"
+    )
 })
 
 export default app

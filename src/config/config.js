@@ -1,10 +1,22 @@
-// Configuraciones generales de la aplicacion
+// Gestionar la configuracion general de la aplicacion
 
-process.loadEnvFile()
+import dotenv from "dotenv"
+
+dotenv.config()
 
 const config = {
-    PORT: Number(process.env.PORT) || 3000,
-    NODE_ENV: process.env.NODE_ENV || "development"
+    server: {
+        PORT: Number(process.env.PORT) || 3000,
+        NODE_ENV: process.env.NODE_ENV || "development"
+    },
+
+    database: {
+        host: process.env.DB_HOST,
+        port: Number(process.env.DB_PORT),
+        user: process.env.DB_USER,
+        password: process.env.DB_PASSWORD,
+        name: process.env.DB_NAME
+    }
 }
 
 export default config

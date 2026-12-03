@@ -1,0 +1,1 @@
+// Gestionar de manera centralizada los errores y devolver las respuestas HTTP correspondientes

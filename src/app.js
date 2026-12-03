@@ -1,11 +1,11 @@
 // Crear y configurar la aplicacion Express
 
-const express = require("express")
+import express, { json, urlencoded } from "express"
 
 const app = express()
 
-app.use(express.json())
-app.use(express.urlencoded({ extended: true }))
+app.use(json())
+app.use(urlencoded({ extended: true }))
 
 app.get("/", (req, res) => {
     res.json({
@@ -13,4 +13,4 @@ app.get("/", (req, res) => {
     })
 })
 
-module.exports = app
+export default app

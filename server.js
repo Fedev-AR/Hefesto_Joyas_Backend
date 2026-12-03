@@ -1,10 +1,10 @@
 // Iniciar el servidor HTTP
 
-const config = require("./src/config/config")
-const app = require("./src/app")
+import { PORT, NODE_ENV } from "./src/config/config"
+import { listen } from "./src/app"
 
-app.listen(config.PORT, () => {
+listen(PORT, () => {
     console.log("Servidor iniciador correctamente")
-    console.log(`Entorno: ${config.NODE_ENV}`)
-    console.log(`Servidor disponible en http://localhost:${config.PORT}`)
+    console.log(`Entorno: ${NODE_ENV}`)
+    console.log(`Servidor disponible en http://localhost:${PORT}`)
 })

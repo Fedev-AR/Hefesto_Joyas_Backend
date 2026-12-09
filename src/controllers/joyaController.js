@@ -50,7 +50,7 @@ export async function update(req, res) {
         const joyaActualizada = await joyaService.editarJoya(req.params.id, req.body)
         res.json({
             success: true,
-            message: "Pieza actualizada en el cat´logo.",
+            message: "Pieza actualizada en el catálogo.",
             result: joyaActualizada
         })
     } catch (error) {

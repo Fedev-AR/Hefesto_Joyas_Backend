@@ -1,10 +1,8 @@
 // Gestionar el registro y la autenticacion de usuarios
 
-import jwt from "jsonwebtoken"
-import config from "../config/config.js"
-
 import { crearUsuario, obtenerUsuarioPorCorreo, obtenerUsuarioPorId } from "../models/usuarioModel.js"
 import { hashearContrasena, verificarContrasena } from "../helpers/passwordHelper.js"
+import { generarAccessToken } from "../helpers/jwtHelper.js"
 import { AppError } from "../helpers/appError.js"
 
 export async function registrarUsuario(nombreCompleto, correo, contrasena) {
@@ -97,16 +95,9 @@ export async function iniciarSesion(correo, contrasena) {
         throw new AppError("La cuenta se encuentra desactivada.", 403)
     }
 
-    const token = jwt.sign(
-        {
-            id_usuario: usuario.id_usuario
-        },
-        config.jwt.secret,
-        {
-            expiresIn: config.jwt.expiresIn,
-            algorithm: "HS256"
-        }
-    )
+    const token = generarAccessToken({
+        id_usuario: usuario.id_usuario
+    })
 
     return {
         token,

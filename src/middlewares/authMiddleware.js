@@ -1,9 +1,7 @@
 // Verificar que el usuario este autenticado antes de acceder a rutas protegidas
 
-import jwt from "jsonwebtoken"
-import config from "../config/config.js"
-
 import { obtenerUsuarioPorId } from "../models/usuarioModel.js"
+import { verificarAccessToken } from "../helpers/jwtHelper.js"
 import { AppError } from "../helpers/appError.js"
 
 export async function autenticarUsuario(req, res, next) {
@@ -22,9 +20,7 @@ export async function autenticarUsuario(req, res, next) {
     let payload
 
     try {
-        payload = jwt.verify(token, config.jwt.secret, {
-            algorithms: ["HS256"]
-        })
+        payload = verificarAccessToken(token)
     } catch (error) {
         return next(new AppError("Token inválido o expirado.", 401))
     }

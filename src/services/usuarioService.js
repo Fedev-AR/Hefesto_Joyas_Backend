@@ -1,6 +1,7 @@
 // Gestionar los usuarios y sus roles
 
 import { obtenerUsuarios, obtenerUsuarioPorId, actualizarRolUsuario, actualizarEstadoUsuario } from "../models/usuarioModel.js"
+import { AppError } from "../helpers/appError.js"
 
 export async function listarUsuarios() {
     return await obtenerUsuarios()
@@ -10,13 +11,13 @@ export async function consultarUsuario(idUsuario) {
     idUsuario = Number(idUsuario)
 
     if (!Number.isSafeInteger(idUsuario) || idUsuario <= 0) {
-        throw new Error("El ID del usuario no es válido.")
+        throw new AppError("El ID del usuario no es válido.", 400)
     }
 
     const usuario = await obtenerUsuarioPorId(idUsuario)
 
     if (!usuario) {
-        throw new Error("Usuario no encontrado.")
+        throw new AppError("Usuario no encontrado.", 404)
     }
 
     return usuario
@@ -24,23 +25,23 @@ export async function consultarUsuario(idUsuario) {
 
 export async function cambiarRolUsuario(idUsuario, rol) {
     if (rol !== "CLIENTE" && rol !== "ADMINISTRADOR") {
-        throw new Error("El rol ingresado no es válido.")
+        throw new AppError("El rol ingresado no es válido.", 400)
     }
 
     const usuario = await consultarUsuario(idUsuario)
 
     if (usuario.es_protegido) {
-        throw new Error("No se puede modificar el rol del administrador protegido.")
+        throw new AppError("No se puede modificar el rol del administrador protegido.", 403)
     }
 
     if (usuario.rol === rol) {
-        throw new Error("El usuario ya posee el rol indicado.")
+        throw new AppError("El usuario ya posee el rol indicado.", 409)
     }
 
     const filasAfectadas = await actualizarRolUsuario(usuario.id_usuario, rol)
 
     if (filasAfectadas === 0) {
-        throw new Error("No se pudo actualizar el rol del usuario.")
+        throw new Error("No se pudo actualizar el rol del usuario.") // NO
     }
 
     return await obtenerUsuarioPorId(usuario.id_usuario)
@@ -48,23 +49,23 @@ export async function cambiarRolUsuario(idUsuario, rol) {
 
 export async function cambiarEstadoUsuario(idUsuario, activo) {
     if (typeof activo !== "boolean") {
-        throw new Error("El estado ingresado no es válido.")
+        throw new AppError("El estado ingresado no es válido.", 400)
     }
 
     const usuario = await consultarUsuario(idUsuario)
 
     if (usuario.es_protegido) {
-        throw new Error("No se puede modificar el estado del administrador protegido.")
+        throw new AppError("No se puede modificar el estado del administrador protegido.", 403)
     }
 
     if (Boolean(usuario.activo) === activo) {
-        throw new Error("El usuario ya posee el estado indicado.")
+        throw new AppError("El usuario ya posee el estado indicado.", 409)
     }
 
     const filasAfectadas = await actualizarEstadoUsuario(usuario.id_usuario, activo)
 
     if (filasAfectadas === 0) {
-        throw new Error("No se pudo actualizar el estado del usuario.")
+        throw new Error("No se pudo actualizar el estado del usuario.") // NO
     }
 
     return await obtenerUsuarioPorId(usuario.id_usuario)

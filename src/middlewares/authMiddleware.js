@@ -28,18 +28,18 @@ export async function autenticarUsuario(req, res, next) {
     try {
         const idUsuario = payload.id_usuario
 
-        if (!Number.isSafeInteger(idUsuario) || idUsuario < 0) {
-            return next(new AppError("Token inválido."), 401)
+        if (!Number.isSafeInteger(idUsuario) || idUsuario <= 0) {
+            return next(new AppError("Token inválido.", 401))
         }
 
         const usuario = await obtenerUsuarioPorId(idUsuario)
 
         if (!usuario) {
-            return next(new AppError("Usuario no encontrado."), 401)
+            return next(new AppError("Usuario no encontrado.", 401))
         }
 
         if (!usuario.activo) {
-            return next(new AppError("La cuenta se encuentra desactivada."), 403)
+            return next(new AppError("La cuenta se encuentra desactivada.", 403))
         }
 
         req.usuario = usuario

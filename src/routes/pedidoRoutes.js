@@ -6,9 +6,9 @@ import * as pedidoController from "../controllers/pedidoController.js"
 
 const router = Router()
 
-router.get("/pedidos", /* requireAuth, */ pedidoController.index)
-router.post("/pedidos", /* requireAuth, */ pedidoController.store)
-router.put("/pedidos/:id/estado", /* requireAuth, requireAdmin, */ pedidoController.updateEstado)
-router.delete("/pedidos/:id", /* requireAuth, */ pedidoController.destroy)
+router.get("/", /* requireAuth, */ pedidoController.index)
+router.post("/", /* requireAuth, */ pedidoController.store)
+router.put("/:id/estado", /* requireAuth, requireAdmin, */ pedidoController.updateEstado)
+router.delete("/:id", /* requireAuth, */ pedidoController.destroy)
 
 export default router

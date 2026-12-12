@@ -2,14 +2,21 @@
 
 import * as pedidoService from "../services/pedidoService.js"
 
+
 function obtenerUsuarioActual(req) {
+    if (req.usuario) {
+        return req.usuario
+    }
     if (req.user) {
         return req.user
     }
-    // Temporal para pruebas en Postman antes de activar jwt
+
+    const body = req.body ?? {}
+    const query = req.query ?? {}
+
     return {
-        id_usuario: Number(req.body.id_usuario || req.query.id_usuario),
-        rol: req.query.rol || req.body.rol || "ADMINISTRADOR"
+        id_usuario: Number(body.id_usuario || query.id_usuario),
+        rol: query.rol || body.rol || "ADMINISTRADOR"
     }
 }
 

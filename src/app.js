@@ -19,8 +19,8 @@ app.use(urlencoded({ extended: true }))
 // API REST
 app.use("/api/auth", authRoutes)
 app.use("/api/usuarios", usuarioRoutes)
-app.use("/api", joyaRoutes)
-app.use("/api", pedidoRoutes)
+app.use("/api/joyas", joyaRoutes)
+app.use("/api/pedidos", pedidoRoutes)
 
 // Inicializacion
 app.get("/", (req, res) => {

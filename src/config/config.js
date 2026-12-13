@@ -10,6 +10,11 @@ const config = {
         NODE_ENV: process.env.NODE_ENV || "development"
     },
 
+    cors: {
+        origin: process.env.FRONTEND_URL,
+        credentials: true
+    },
+
     database: {
         host: process.env.DB_HOST,
         port: Number(process.env.DB_PORT),
@@ -49,6 +54,10 @@ if (!config.jwt.secret) {
 
 if (!Number.isInteger(config.refreshToken.expiresInDays) || config.refreshToken.expiresInDays <= 0) {
     throw new Error("REFRESH_TOKEN_EXPIRES_IN_DAYS debe ser un numero entero positivo.")
+}
+
+if (!config.cors.origin) {
+    throw new Error("FRONTEND_URL no esta configurado.")
 }
 
 export default config

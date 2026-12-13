@@ -1,6 +1,8 @@
 // Crear y configurar la aplicacion Express
 
 import express, { json, urlencoded } from "express"
+import config from "./config/config.js"
+import cookieParser from "cookie-parser"
 import cors from "cors"
 
 import joyaRoutes from "./routes/joyaRoutes.js"
@@ -12,9 +14,10 @@ import { manejarErrores } from "./middlewares/errorMiddleware.js"
 
 const app = express()
 
-app.use(cors())
+app.use(cors(config.cors))
 app.use(json())
 app.use(urlencoded({ extended: true }))
+app.use(cookieParser())
 
 // API REST
 app.use("/api/auth", authRoutes)

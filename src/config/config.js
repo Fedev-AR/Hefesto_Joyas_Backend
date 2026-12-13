@@ -30,7 +30,15 @@ const config = {
     },
 
     refreshToken: {
-        expiresInDays: Number(process.env.REFRESH_TOKEN_EXPIRES_IN_DAYS || 7)
+        expiresInDays: Number(process.env.REFRESH_TOKEN_EXPIRES_IN_DAYS || 7),
+
+        cookie: {
+            name: "refreshToken",
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "strict",
+            path: "/api/auth"
+        }
     }
 }
 

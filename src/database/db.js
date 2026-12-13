@@ -128,8 +128,27 @@ async function crearTablaPedido() {
     `)
 }
 
+async function crearTablaRefreshToken() {
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS refresh_token (
+        id_refresh_token INT AUTO_INCREMENT PRIMARY KEY,
+        id_usuario INT NOT NULL,
+        id_sesion CHAR(50) NOT NULL,
+        token_hash CHAR(100) UNIQUE NOT NULL,
+        fecha_creacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        fecha_expiracion DATETIME NOT NULL,
+        fecha_revocacion DATETIME NULL,
+
+        FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario),
+
+        INDEX idx_sesion (id_sesion)
+        )
+    `)
+}
+
 export async function crearTablas() {
     await crearTablaUsuario()
+    await crearTablaRefreshToken()
     await crearTablaJoya()
     await crearTablaPedido()
 

@@ -244,7 +244,7 @@ async function sembrarPedidosIniciales(idCliente) {
         VALUES (?, 'PREDISEÑADO', 2, 108000.00, 'LISTO PARA RETIRAR', 3, NULL, NULL, NULL, NULL)
     `, [idCliente])
 
-    console.log("pedidos iniciales de muestra cargados OK")
+    console.log("Pedidos iniciales de muestra cargados OK")
 }
 
 export async function ejecutarSeedInicial() {

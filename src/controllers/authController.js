@@ -13,7 +13,7 @@ export async function registro(req, res, next) {
         )
 
         return res.status(201).json({
-            succes: true,
+            success: true,
             message: "Usuario registrado correctamente.",
             data: usuario
         })

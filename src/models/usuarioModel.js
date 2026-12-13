@@ -41,6 +41,23 @@ export async function obtenerUsuarioPorId(idUsuario) {
     return filas[0] || null
 }
 
+export async function obtenerUsuarioPorIdParaActualizar(idUsuario, conexion) {
+    const [filas] = await conexion.execute(`
+        SELECT
+            id_usuario,
+            nombre_completo,
+            correo,
+            rol,
+            es_protegido,
+            activo
+        FROM usuario
+        WHERE id_usuario = ?
+        FOR UPDATE
+    `, [idUsuario])
+
+    return filas[0] || null
+}
+
 export async function obtenerUsuarios() {
     const [filas] = await pool.execute(`
         SELECT

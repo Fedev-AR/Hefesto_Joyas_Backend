@@ -26,6 +26,17 @@ export async function obtenerRefreshTokenPorHash(tokenHash, conexion = pool) {
     return filas[0] || null
 }
 
+export async function obtenerRefreshTokenPorHashParaActualizar(tokenHash, conexion) {
+    const [filas] = await conexion.execute(`
+        SELECT *
+        FROM refresh_token
+        WHERE token_hash = ?
+        FOR UPDATE
+    `, [tokenHash])
+
+    return filas[0] || null
+}
+
 export async function revocarRefreshToken(idRefreshToken, conexion = pool) {
     const [resultado] = await conexion.execute(`
         UPDATE refresh_token

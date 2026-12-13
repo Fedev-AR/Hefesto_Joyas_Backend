@@ -26,13 +26,21 @@ const config = {
 
     jwt: {
         secret: process.env.JWT_SECRET,
-        expiresIn: process.env.JWT_EXPIRES_IN || "1h"
+        expiresIn: process.env.JWT_EXPIRES_IN || "15m"
+    },
+
+    refreshToken: {
+        expiresInDays: Number(process.env.REFRESH_TOKEN_EXPIRES_IN_DAYS || 7)
     }
 }
 
 if (!config.jwt.secret) {
-    throw new Error("JWT_SECRET no esta configurado");
+    throw new Error("JWT_SECRET no esta configurado.");
     
+}
+
+if (!Number.isInteger(config.refreshToken.expiresInDays) || config.refreshToken.expiresInDays <= 0) {
+    throw new Error("REFRESH_TOKEN_EXPIRES_IN_DAYS debe ser un numero entero positivo.")
 }
 
 export default config

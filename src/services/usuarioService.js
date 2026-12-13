@@ -1,6 +1,9 @@
 // Gestionar los usuarios y sus roles
 
-import { obtenerUsuarios, obtenerUsuarioPorId, actualizarRolUsuario, actualizarEstadoUsuario } from "../models/usuarioModel.js"
+import { obtenerUsuarios, obtenerUsuarioPorId, obtenerUsuarioPorIdParaActualizar, actualizarRolUsuario, actualizarEstadoUsuario } from "../models/usuarioModel.js"
+
+import { revocarTokensPorUsuario } from "../models/refreshTokenModel.js"
+import { pool } from "../database/db.js"
 import { AppError } from "../helpers/appError.js"
 
 export async function listarUsuarios() {
@@ -52,21 +55,56 @@ export async function cambiarEstadoUsuario(idUsuario, activo) {
         throw new AppError("El estado ingresado no es válido.", 400)
     }
 
-    const usuario = await consultarUsuario(idUsuario)
+    idUsuario = Number(idUsuario)
 
-    if (usuario.es_protegido) {
-        throw new AppError("No se puede modificar el estado del administrador protegido.", 403)
+    if (!Number.isSafeInteger(idUsuario) || idUsuario <= 0) {
+        throw new AppError("El ID del usuario no es válido.", 400)
     }
 
-    if (Boolean(usuario.activo) === activo) {
-        throw new AppError("El usuario ya posee el estado indicado.", 409)
+    const conexion = await pool.getConnection()
+    let transaccionActiva = false
+
+    try {
+        await conexion.beginTransaction()
+        transaccionActiva = true
+
+        const usuario = await obtenerUsuarioPorIdParaActualizar(idUsuario, conexion)
+
+        if (!usuario) {
+            throw new AppError("Usuario no encontrado.", 404)
+        }
+    
+        if (usuario.es_protegido) {
+            throw new AppError("No se puede modificar el estado del administrador protegido.", 403)
+        }
+    
+        if (Boolean(usuario.activo) === activo) {
+            throw new AppError("El usuario ya posee el estado indicado.", 409)
+        }
+    
+        const filasAfectadas = await actualizarEstadoUsuario(usuario.id_usuario, activo, conexion)
+    
+        if (filasAfectadas === 0) {
+            throw new Error("No se pudo actualizar el estado del usuario.") // NO
+        }
+
+        if (!activo) {
+            await revocarTokensPorUsuario(usuario.id_usuario, conexion)
+        }
+    
+        const usuarioActualizado = await obtenerUsuarioPorIdParaActualizar(usuario.id_usuario, conexion)
+
+        await conexion.commit()
+        transaccionActiva = false
+
+        return usuarioActualizado
+    } catch (error) {
+        if (transaccionActiva) {
+            await conexion.rollback()
+        }
+
+        throw error
+    } finally {
+        conexion.release()
     }
-
-    const filasAfectadas = await actualizarEstadoUsuario(usuario.id_usuario, activo)
-
-    if (filasAfectadas === 0) {
-        throw new Error("No se pudo actualizar el estado del usuario.") // NO
-    }
-
-    return await obtenerUsuarioPorId(usuario.id_usuario)
 }

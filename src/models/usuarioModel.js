@@ -85,8 +85,8 @@ export async function actualizarRolUsuario(idUsuario, rol) {
     return resultado.affectedRows
 }
 
-export async function actualizarEstadoUsuario(idUsuario, activo) {
-    const [resultado] = await pool.execute(`
+export async function actualizarEstadoUsuario(idUsuario, activo, conexion = pool) {
+    const [resultado] = await conexion.execute(`
         UPDATE usuario
         SET activo = ?
         WHERE id_usuario = ?

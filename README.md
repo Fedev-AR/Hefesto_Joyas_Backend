@@ -166,9 +166,9 @@ Al iniciar el servidor por primera vez, el sistema ejecuta automáticamente:
 - **Body (JSON):**
 ```json
 {
-  "nombre_completo": "Lucía Fernández",
-  "correo": "lucia@hefesto.com",
-  "contrasena": "miPassword123"
+  "nombre_completo": "tu_nombre_completo",
+  "correo": "tu_correo@hefesto.com",
+  "contrasena": "tu_password"
 }
 ```
 
@@ -177,8 +177,8 @@ Al iniciar el servidor por primera vez, el sistema ejecuta automáticamente:
 - **Body (JSON):**
 ```json
 {
-  "correo": "tu_admin_email@hefesto.com",
-  "contrasena": "tu_admin_password"
+  "correo": "tu_correo@hefesto.com",
+  "contrasena": "tu_password"
 }
 ```
 - **Respuesta (`200 OK`):** Devuelve los datos del usuario y el `token` JWT dentro de `data`.

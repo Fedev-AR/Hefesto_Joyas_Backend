@@ -2,13 +2,17 @@
 
 import { Router } from "express"
 import * as pedidoController from "../controllers/pedidoController.js"
-// descomentar cuando tengamos lo middw // import { requireAuth, requireAdmin } from "../middlewares/authMiddleware.js"
+import { autenticarUsuario } from "../middlewares/authMiddleware.js"
+import { autorizarRoles } from "../middlewares/roleMiddleware.js"
 
 const router = Router()
 
-router.get("/", /* requireAuth, */ pedidoController.index)
-router.post("/", /* requireAuth, */ pedidoController.store)
-router.put("/:id/estado", /* requireAuth, requireAdmin, */ pedidoController.updateEstado)
-router.delete("/:id", /* requireAuth, */ pedidoController.destroy)
+// Rutas autenticadas (CLIENTE y ADMINISTRADOR)
+router.get("/", autenticarUsuario, pedidoController.index)
+router.post("/", autenticarUsuario, pedidoController.store)
+router.delete("/:id", autenticarUsuario, pedidoController.destroy)
+
+// Ruta protegida (solo ADMINISTRADOR)
+router.put("/:id/estado", autenticarUsuario, autorizarRoles("ADMINISTRADOR"), pedidoController.updateEstado)
 
 export default router
